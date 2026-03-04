@@ -2,12 +2,11 @@ import { type Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import {
-  ClerkProvider,
   SignedIn,
   SignedOut,
   UserButton,
 } from "@clerk/nextjs";
-import { SignInButton, SignUpButton } from "@/components/common/AuthButtons";
+import { SignInButton, SignUpButton, ThemeProvider, ClerkProvider } from "@/components";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,20 +30,22 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider>
-      <html lang="en">
+      <html lang="en" suppressHydrationWarning>
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
-          <header>
-            <SignedOut>
-              <SignInButton />
-              <SignUpButton />
-            </SignedOut>
-            <SignedIn>
-              <UserButton />
-            </SignedIn>
-          </header>
-          {children}
+          <ThemeProvider>
+            <header>
+              <SignedOut>
+                <SignInButton />
+                <SignUpButton />
+              </SignedOut>
+              <SignedIn>
+                <UserButton />
+              </SignedIn>
+            </header>
+            {children}
+          </ThemeProvider>
         </body>
       </html>
     </ClerkProvider>
